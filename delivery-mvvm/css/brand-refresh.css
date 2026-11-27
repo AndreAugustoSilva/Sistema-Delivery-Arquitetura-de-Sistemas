@@ -1,0 +1,311 @@
+/* FomeJá 1.2 — direção visual fast-food / delivery.
+   Camada de apresentação: mantém os estilos funcionais e a arquitetura MVVM. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-soft: #fff0e8;
+  --surface-warm: #ffe2d3;
+  --text: #252321;
+  --muted: #6d6964;
+  --muted-2: #96918a;
+  --line: #e7e4de;
+  --primary: #e8462b;
+  --primary-dark: #c93620;
+  --orange: #f07826;
+  --yellow: #ffd24a;
+  --green: #27845c;
+  --green-soft: #e9f5ed;
+  --red-soft: #fff0eb;
+  --shadow: 0 12px 30px rgba(39, 31, 25, .10);
+  --shadow-small: 0 5px 16px rgba(39, 31, 25, .07);
+  --radius: 13px;
+  --font: 'Inter', Arial, sans-serif;
+}
+
+body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; }
+h1, h2, h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; letter-spacing: -.01em; }
+.ui-icon { display: inline-block; flex: 0 0 auto; vertical-align: middle; }
+
+/* Base: formas mais firmes, menos efeito decorativo */
+.brand-mark { width: 37px; height: 37px; border-radius: 9px; background: var(--primary); color: #fff; box-shadow: none; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; letter-spacing: -1px; }
+.eyebrow { color: var(--primary); font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+.button { min-height: 44px; padding: 0 18px; border-radius: 9px; font-weight: 700; letter-spacing: -.01em; transition: background .16s ease, transform .16s ease, border-color .16s ease; }
+.button:hover { transform: translateY(-1px); }
+.button--primary { background: var(--primary); box-shadow: none; }
+.button--primary:hover { background: var(--primary-dark); box-shadow: none; }
+.button--secondary { color: var(--primary-dark); background: #fff0e8; border-color: #f6d4c6; }
+.button--outline { color: var(--primary-dark); border-color: #e9b8a8; background: #fff; }
+.button--light { color: #252321; background: var(--yellow); box-shadow: none; }
+.button--small { border-radius: 8px; }
+.icon-button { width: 40px; height: 40px; border-radius: 9px; font-size: 18px; }
+.input, .select { min-height: 44px; border-radius: 8px; border-color: #dedbd4; background: #fff; }
+.input:focus, .select:focus { box-shadow: 0 0 0 3px rgba(232, 70, 43, .12); }
+.alert { border-radius: 8px; }
+
+/* Login: marca de delivery popular, sem estética de restaurante premium */
+.auth-screen { background: var(--surface); }
+.auth-visual { background: #e8462b; background-image: none; padding: 30px clamp(28px, 5vw, 72px); }
+.auth-visual::before { width: 390px; height: 390px; right: -160px; top: 17%; border: 0; background: var(--yellow); opacity: .95; }
+.auth-visual::after { width: 470px; height: 470px; right: -200px; top: 12%; border: 1px solid rgba(255,255,255,.18); }
+.auth-brand { font-size: 22px; }
+.auth-brand .brand-mark { color: var(--primary); background: #fff; }
+.auth-brand > span:last-child > span { color: var(--yellow); }
+.auth-visual__content { max-width: 520px; }
+.auth-visual h1 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: clamp(48px, 6vw, 76px); font-weight: 800; line-height: .98; letter-spacing: -.025em; text-transform: uppercase; }
+.auth-visual h1 em { color: var(--yellow); }
+.auth-visual__content > p { max-width: 390px; font-size: 14px; line-height: 1.65; }
+.auth-food-card { border: 1px solid rgba(255,255,255,.24); border-radius: 10px; background: rgba(88, 25, 15, .22); backdrop-filter: none; box-shadow: none; }
+.auth-food-card img { border-radius: 7px; }
+.auth-panel { padding: 26px clamp(24px, 5vw, 66px); }
+.auth-card h2 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -.01em; }
+.auth-lead { font-size: 13px; }
+.demo-hint { border: 1px solid #f0dfb7; border-radius: 9px; background: #fff8df; }
+.demo-hint strong { color: #8a5a00; }
+.auth-visual__footer { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+
+/* Navegação */
+.sidebar { width: 226px; padding: 22px 14px 16px; background: #fff; border-right-color: #e8e5df; }
+.sidebar-brand { gap: 9px; padding: 0 9px 25px; font-size: 22px; font-weight: 800; letter-spacing: -.055em; }
+.sidebar-caption, .side-group-label { color: #938d85; font-size: 9px; letter-spacing: .1em; }
+.side-navigation { gap: 3px; }
+.side-link { min-height: 42px; padding: 0 11px; border-radius: 8px; gap: 11px; color: #5f5a54; font-size: 12px; font-weight: 650; }
+.side-link:hover { background: #f8f3ef; color: var(--primary); }
+.side-link.is-active { color: var(--primary-dark); background: #fff0e8; box-shadow: inset 3px 0 0 var(--primary); }
+.side-icon { width: 20px; display: inline-flex; align-items: center; justify-content: center; color: currentColor; }
+.side-icon .ui-icon { width: 18px; height: 18px; }
+.side-divider { margin: 11px 7px; background: #ece9e3; }
+.sidebar-help { border-radius: 9px; background: #fff6dd; padding: 11px 10px; }
+.sidebar-help__icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #9b5d00; background: var(--yellow); }
+.sidebar-help strong { font-size: 11px; }
+.sidebar-help small { font-size: 9px; }
+.side-link--logout { color: #b83a27; }
+.sidebar-version { font-size: 9px; }
+.main-column { width: calc(100% - 226px); margin-left: 226px; }
+.topbar { min-height: 70px; padding: 0 clamp(22px, 3.5vw, 48px); background: rgba(255,255,255,.96); backdrop-filter: none; }
+.global-search { min-height: 42px; border-radius: 8px; background: #f7f6f3; }
+.global-search .ui-icon { width: 18px; height: 18px; }
+.global-search input { font-size: 12px; }
+.global-search kbd { border-radius: 4px; }
+.orders-shortcut { font-size: 12px; }
+.orders-shortcut .ui-icon { width: 18px; height: 18px; }
+.cart-top-button { min-height: 41px; border-radius: 8px; font-size: 12px; }
+.cart-symbol { display: inline-flex; }
+.cart-symbol .ui-icon { width: 18px; height: 18px; }
+.cart-top-button b { border-radius: 6px; background: var(--primary); }
+.avatar-button { background: var(--text); border-radius: 8px; }
+.main-content { padding: 30px clamp(22px, 3.5vw, 48px) 50px; }
+.app-footer { font-size: 10px; }
+.app-footer b { color: var(--primary); }
+
+/* Home: banner de promoção + atalhos + vitrine */
+.welcome-row { margin-bottom: 22px; }
+.welcome-row h1, .page-intro h1, .checkout-heading h1, .category-hero h1 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: clamp(30px, 3.25vw, 40px); font-weight: 700; letter-spacing: -.015em; line-height: 1.02; }
+.welcome-row p, .page-intro p, .checkout-heading p, .category-hero p { font-size: 12px; }
+.welcome-sticker { width: 72px; height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 0; border-radius: 9px; background: var(--yellow); color: #674400; transform: none; }
+.welcome-sticker small { font-size: 8px; line-height: 1; font-weight: 800; letter-spacing: .08em; }
+.promo-carousel { margin-bottom: 29px; }
+.promo-track { border-radius: 13px; }
+.promo-section { border-radius: 13px; background: #e8462b; box-shadow: none; }
+.promo-section--two { background: #ef692d; }
+.promo-section--three { background: #f4c84d; color: #28231e; }
+.promo-section--three .eyebrow--light { color: #6a4300; }
+.promo-section--three .promo-section__head p { color: rgba(40,35,30,.78); }
+.promo-section--three .promo-sticker { color: #fff; background: #26221f; border-color: #26221f; }
+.promo-section__head { min-height: 244px; padding: 29px 38px 43px; }
+.promo-section__head h2 { max-width: 450px; margin: 9px 0 8px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: clamp(35px, 4.2vw, 52px); font-weight: 800; line-height: .98; letter-spacing: -.015em; text-transform: uppercase; }
+.promo-section__head p { max-width: 360px; margin-bottom: 17px; font-size: 12px; }
+.promo-art { width: 41%; height: 188px; }
+.promo-art img { width: min(100%, 330px); height: 188px; border: 0; border-radius: 10px; transform: none; box-shadow: 0 10px 25px rgba(55, 25, 13, .18); }
+.promo-sticker { right: -2px; bottom: -4px; width: auto; height: auto; min-width: 76px; padding: 10px 12px; border: 0; border-radius: 7px; color: #372700; background: var(--yellow); font-size: 10px; line-height: 1.05; transform: rotate(3deg); }
+.promo-controls { right: 23px; left: 23px; bottom: 12px; font-size: 9px; }
+.round-control { width: 30px; height: 30px; border-radius: 8px; background: rgba(0,0,0,.12); }
+.promo-carousel__controls { padding: 8px 2px 0; font-size: 9px; }
+.promo-carousel__controls .round-control { border-radius: 8px; }
+.category-shortcuts { margin-bottom: 31px; }
+.section-heading { margin-bottom: 13px; }
+.section-heading h2 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.005em; }
+.section-heading p { font-size: 11px; }
+.category-tiles { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; }
+.category-tile { min-height: 82px; padding: 12px 14px; gap: 12px; border-radius: 10px; background: #fff; }
+.category-tile--salgados, .category-tile--doces, .category-tile--bebidas { background: #fff; }
+.category-tile:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(39,31,25,.07); }
+.category-tile__emoji { width: 48px; height: 48px; border-radius: 9px; color: var(--primary); background: #fff0e8; }
+.category-tile--doces .category-tile__emoji { color: #a64c74; background: #fff0f5; }
+.category-tile--bebidas .category-tile__emoji { color: #3b7191; background: #edf6fb; }
+.category-tile strong { font-size: 13px; }
+.category-tile small { font-size: 10px; }
+.tile-arrow { color: var(--primary); }
+.product-section { margin-bottom: 32px; }
+.product-grid { gap: 14px; }
+.product-grid--home { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.product-card { border: 1px solid #e8e5df; border-radius: 11px; box-shadow: none; }
+.product-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(39,31,25,.08); }
+.product-card__image-button { height: 174px; background: #f1eee8; }
+.product-card__image { transition: transform .24s ease; }
+.product-card:hover .product-card__image { transform: scale(1.025); }
+.product-card__body { padding: 12px 13px 13px; }
+.product-card__rating { margin-bottom: 6px; color: #b57b16; font-size: 10px; }
+.product-card__title { font-size: 13px; font-weight: 750; }
+.product-card__description { min-height: 34px; margin: 5px 0 11px; font-size: 10px; line-height: 1.5; }
+.price-stack strong { font-size: 15px; font-weight: 800; }
+.price-stack del { font-size: 10px; }
+.product-tag { padding: 4px 7px; border-radius: 5px; color: #8f3b21; background: #ffe1c9; font-size: 9px; }
+.discount-badge { padding: 5px 7px; border-radius: 5px; background: #252321; font-size: 9px; }
+.add-button { width: 35px; height: 35px; border-radius: 8px; background: var(--primary); font-size: 22px; }
+.add-button:hover { background: var(--primary-dark); }
+.app-promise { border: 0; border-radius: 10px; background: #fff3d4; }
+.promise-emoji { width: 40px; height: 40px; border-radius: 8px; color: #8d5d00; background: var(--yellow); }
+.promise-spark { color: #8d5d00; }
+
+/* Catálogo */
+.category-hero { min-height: 132px; margin-bottom: 20px; padding: 22px 28px; border: 0; border-radius: 11px; background: #fff0e8; }
+.category-hero--doces { background: #fff0f4; }
+.category-hero--bebidas { background: #edf6fb; }
+.category-hero--search { background: #fff5d8; }
+.category-hero__emoji { display: grid; place-items: center; width: 66px; height: 66px; margin-right: 6px; border-radius: 10px; color: var(--primary); background: rgba(255,255,255,.72); filter: none; }
+.category-hero--doces .category-hero__emoji { color: #a64c74; }
+.category-hero--bebidas .category-hero__emoji { color: #3b7191; }
+.catalog-toolbar { font-size: 11px; }
+.filter-row { gap: 7px; padding-bottom: 13px; }
+.filter-chip { min-height: 33px; padding: 0 12px; border-radius: 7px; font-size: 10px; }
+.filter-chip.is-active, .filter-chip:hover { border-color: var(--primary); color: #fff; background: var(--primary); }
+.subcat-select .select { border-radius: 7px; }
+
+/* Detalhes e avaliações */
+.product-detail-layout { gap: 30px; }
+.product-detail-image-wrap { border-radius: 12px; background: #eeeae3; }
+.product-detail-image { height: 405px; }
+.image-note { right: 12px; bottom: 12px; padding: 7px 10px; border: 0; border-radius: 6px; background: rgba(37,35,33,.78); backdrop-filter: none; font-size: 10px; }
+.product-detail-info h1 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: clamp(34px, 3.6vw, 45px); font-weight: 700; letter-spacing: -.01em; }
+.detail-price { margin: 17px 0; color: var(--text); font-size: 31px; }
+.quantity-control { border-top-color: var(--line); }
+.quantity-control button { border-radius: 7px; }
+.detail-add { min-height: 49px; }
+.delivery-promise { border-radius: 8px; background: #f3f1ec; }
+.delivery-promise > span { color: var(--primary); display: flex; }
+.reviews-section { margin-top: 38px; }
+.review-card { padding: 14px; border-radius: 9px; }
+
+/* Carrinho e checkout: foco em legibilidade e decisão rápida */
+.drawer-backdrop { background: rgba(25,22,20,.42); }
+.cart-drawer { width: min(100%, 440px); padding: 22px; box-shadow: -8px 0 28px rgba(25,22,20,.14); }
+.drawer-header h2 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 27px; font-weight: 700; letter-spacing: 0; }
+.count-pill { min-width: 24px; height: 24px; border-radius: 6px; color: #fff; background: var(--primary); }
+.drawer-item { gap: 12px; padding: 12px 0; }
+.drawer-item img { width: 68px; height: 68px; border-radius: 8px; }
+.drawer-item__info strong { font-size: 12px; }
+.drawer-item__info > span { font-size: 12px; }
+.mini-quantity button { width: 25px; height: 25px; border-radius: 6px; }
+.coupon-box { padding: 13px; border: 1px solid #f0d98f; border-radius: 9px; background: #fff8dc; }
+.coupon-box > label { font-size: 11px; }
+.coupon-input .input { border-radius: 7px; }
+.cart-summary > div, .summary-line { font-size: 11px; }
+.cart-summary .cart-total { font-size: 13px; }
+.cart-summary .cart-total strong { font-size: 19px; }
+.checkout-page { max-width: 1100px; }
+.checkout-heading h1 { font-size: 38px; }
+.checkout-layout { grid-template-columns: minmax(0,1fr) 310px; gap: 22px; }
+.choice-card, .payment-option { min-height: 91px; padding: 15px; border-radius: 9px; }
+.choice-card.is-selected, .payment-option.is-selected { border: 2px solid var(--primary); background: #fff5f0; box-shadow: none; }
+.choice-icon { width: 43px; height: 43px; border-radius: 8px; color: var(--primary); background: #fff0e8; }
+.choice-radio { border-radius: 50%; }
+.checkout-summary { top: 86px; padding: 19px; border: 1px solid #e8e5df; border-radius: 10px; background: #fff; }
+.checkout-summary h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 20px; }
+.summary-total strong { color: var(--primary); font-size: 21px; }
+.form-card { padding: 21px; border-radius: 10px; box-shadow: none; }
+.form-section-title > span { width: 38px; height: 38px; border-radius: 8px; color: var(--primary); background: #fff0e8; }
+.payment-icon { border-radius: 8px; }
+.pix-demo { border-radius: 9px; }
+.confirmation-card { border-radius: 12px; box-shadow: 0 8px 25px rgba(39,31,25,.07); }
+.confirmation-card h1 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 35px; }
+
+/* Pedidos, conta e preferências */
+.page-intro__emoji { width: 54px; height: 54px; border-radius: 9px; color: var(--primary); background: #fff0e8; }
+.orders-live-note { border-radius: 8px; }
+.order-card { padding: 18px; border-radius: 10px; }
+.order-card__header h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 20px; }
+.status-pill { border-radius: 5px; }
+.order-countdown { border-radius: 8px; background: #fff3ed; }
+.order-countdown__copy strong { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 28px; }
+.route-scooter .ui-icon { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.1; }
+.route-pin .ui-icon { width: 13px; height: 13px; }
+.account-stats > div > span .ui-icon { width: 19px; height: 19px; color: var(--primary); }
+.saved-address-icon .ui-icon { width: 20px; height: 20px; color: var(--primary); }
+.address-empty-state > span .ui-icon { width: 25px; height: 25px; color: var(--primary); }
+.route-map { border-radius: 7px; }
+.account-stats > div, .saved-address-card, .checkout-addresses, .settings-card { border-radius: 9px; }
+.saved-address-card.is-default { box-shadow: inset 3px 0 0 var(--primary); }
+.settings-card__heading > span { border-radius: 8px; color: var(--primary); background: #fff0e8; }
+
+/* Ícones vetoriais alinhados à mesma espessura e escala */
+.side-icon .ui-icon, .global-search .ui-icon, .orders-shortcut .ui-icon, .cart-symbol .ui-icon,
+.category-tile__emoji .ui-icon, .category-hero__emoji .ui-icon, .welcome-sticker .ui-icon,
+.promise-emoji .ui-icon, .form-section-title .ui-icon, .choice-icon .ui-icon,
+.delivery-promise .ui-icon, .page-intro__emoji .ui-icon, .saved-address-icon .ui-icon,
+.checkout-address-option__icon .ui-icon, .payment-icon .ui-icon { display: block; }
+
+/* Ajustes responsivos da nova direção visual */
+@media (max-width: 1150px) {
+  .product-grid--home { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 820px) {
+  .auth-screen { grid-template-columns: 1fr; }
+  .auth-panel { padding: 20px 24px; }
+  .checkout-layout { grid-template-columns: minmax(0,1fr) 250px; }
+}
+@media (max-width: 620px) {
+  .main-content { padding: 21px 15px 35px; }
+  .welcome-row h1 { max-width: 300px; font-size: 31px; }
+  .welcome-sticker { width: 58px; height: 58px; }
+  .promo-section__head { min-height: 216px; padding: 23px 18px 43px; }
+  .promo-section__head h2 { max-width: 210px; font-size: 34px; }
+  .promo-section__head p { max-width: 210px; font-size: 10px; }
+  .promo-art { width: 39%; height: 130px; }
+  .promo-art img { height: 130px; border-radius: 8px; }
+  .promo-sticker { min-width: 58px; padding: 7px; font-size: 8px; }
+  .category-tiles { grid-template-columns: 1fr; gap: 8px; }
+  .category-tile { min-height: 70px; }
+  .product-grid, .product-grid--home { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .product-card__image-button { height: 130px; }
+  .product-card__title { font-size: 11px; }
+  .product-card__description { font-size: 9px; }
+  .price-stack strong { font-size: 13px; }
+  .category-hero { min-height: 112px; padding: 17px; }
+  .category-hero h1 { font-size: 31px; }
+  .category-hero__emoji { width: 52px; height: 52px; }
+  .product-detail-image { height: 270px; }
+  .checkout-layout { grid-template-columns: 1fr; }
+  .checkout-summary { position: static; order: -1; }
+  .checkout-heading h1 { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .product-card__image, .button, .category-tile { transition: none !important; }
+}
+
+
+/* Tema escuro: preserva contraste sem alterar a identidade da marca. */
+body[data-theme="escuro"] .sidebar,
+body[data-theme="escuro"] .topbar,
+body[data-theme="escuro"] .product-card,
+body[data-theme="escuro"] .category-tile,
+body[data-theme="escuro"] .checkout-summary,
+body[data-theme="escuro"] .form-card,
+body[data-theme="escuro"] .saved-address-card,
+body[data-theme="escuro"] .checkout-addresses,
+body[data-theme="escuro"] .settings-card,
+body[data-theme="escuro"] .review-card,
+body[data-theme="escuro"] .cart-drawer { background: var(--surface); border-color: var(--line); }
+body[data-theme="escuro"] .global-search { background: var(--bg); border-color: var(--line); }
+body[data-theme="escuro"] .category-hero,
+body[data-theme="escuro"] .delivery-promise { background: var(--surface-soft); }
+body[data-theme="escuro"] .category-tile__emoji,
+body[data-theme="escuro"] .choice-icon,
+body[data-theme="escuro"] .form-section-title > span,
+body[data-theme="escuro"] .settings-card__heading > span { background: var(--surface-soft); }
+body[data-theme="escuro"] .coupon-box { background: #41371f; border-color: #78632b; }
+body[data-theme="escuro"] .app-promise { background: #42371f; border-color: #75602b; }
+body[data-theme="escuro"] .category-tile--doces .category-tile__emoji { color: #e6a1bd; }
+body[data-theme="escuro"] .category-tile--bebidas .category-tile__emoji { color: #9bcde4; }

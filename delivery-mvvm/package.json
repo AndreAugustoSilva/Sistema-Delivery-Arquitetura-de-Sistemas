@@ -1,0 +1,11 @@
+{
+  "name": "fomeja-delivery-mvvm",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Protótipo de delivery fast-food com identidade visual própria, arquitetura MVVM e JavaScript puro",
+  "scripts": {
+    "test": "node tests/logic.test.js && node tests/responsive.test.js",
+    "serve": "node server.js"
+  }
+}
